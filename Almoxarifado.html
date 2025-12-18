@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, minimum-scale=1.0, viewport-fit=cover">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="theme-color" content="#1e3a8a">
+    
+    <title>Almoxarifado Pessoal</title>
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="icon" href="icon.png" type="image/png">
+    <link rel="apple-touch-icon" href="icon.png">
+    
+    <meta name="description" content="Sistema de almoxarifado pessoal - Organize seus itens offline">
+    <meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+    <!-- Container Principal -->
+    <div class="app-container">
+        
+        <!-- Cabeçalho Fixo -->
+        <header class="app-header">
+            <div class="header-content">
+                <!-- Logo -->
+                <img src="icon.png" alt="Logo Almoxarifado" class="app-logo"
+                     onerror="this.onerror=null; this.src='data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iNTIiIGhlaWdodD0iNTIiIHZpZXdCb3g9IjAgMCA1MiA1MiIgZmlsbD0ibm9uZSIgeG1sbnM9Imh0dHA6Ly93d3cudzMub3JnLzIwMDAvc3ZnIj48cmVjdCB3aWR0aD0iNTIiIGhlaWdodD0iNTIiIHJ4PSIxMiIgZmlsbD0iIzFlM2E4YSIvPjxwYXRoIGQ9Ik0xNiAxNmgydjJIMTZ2LTJ6TTE2IDIwaDJ2MkgxNnYtMnpNMjAgMTZoMnYySDIwdjJ6TTIwIDIyaDJ2MkgyMHYtMnpNMjQgMTZoMnYySDI0djJ6TTI0IDIwaDJ2MkgyNHYtMnoiIGZpbGw9IiNmZmZmZmYiLz48L3N2Zz4=';">
+                
+                <!-- Título -->
+                <div class="header-text">
+                    <h1 class="app-title">Meu Almoxarifado</h1>
+                    <p class="app-subtitle">Controle seus itens pessoais</p>
+                </div>
+            </div>
+        </header>
+        
+        <!-- Menu de Ações Rápidas -->
+        <div class="quick-actions">
+            <button class="action-btn" onclick="scrollToForm()">
+                <span>➕</span> Novo Item
+            </button>
+            <button class="action-btn" onclick="document.getElementById('barraPesquisa').focus()">
+                <span>🔍</span> Buscar
+            </button>
+            <button class="action-btn" onclick="carregarItens()">
+                <span>🔄</span> Atualizar
+            </button>
+        </div>
+        
+        <!-- Menu de Exportação -->
+        <div class="actions-menu">
+            <button class="menu-btn" onclick="toggleMenu()">
+                <span>⚙️</span> Menu
+            </button>
+            
+            <div id="dropdownMenu" class="dropdown-menu hidden">
+                <button class="dropdown-item" onclick="exportarParaPDF()">
+                    <span>📄</span> Exportar PDF
+                </button>
+                <button class="dropdown-item" onclick="exportarParaCSV()">
+                    <span>📊</span> Exportar CSV
+                </button>
+                <button class="dropdown-item" onclick="fazerBackup()">
+                    <span>💾</span> Fazer Backup
+                </button>
+                <button class="dropdown-item" onclick="limparDados()">
+                    <span>🗑️</span> Limpar Dados
+                </button>
+            </div>
+        </div>
+        
+        <!-- Conteúdo Principal -->
+        <main class="main-content">
+            
+            <!-- Barra de Pesquisa Sticky -->
+            <div class="search-sticky">
+                <div class="search-container">
+                    <input type="text" 
+                           id="barraPesquisa" 
+                           class="search-input" 
+                           placeholder="Buscar por nome, código, sessão..."
+                           aria-label="Buscar itens">
+                    <button id="btnPesquisar" class="search-button">
+                        Buscar
+                    </button>
+                </div>
+            </div>
+            
+            <!-- Contador de Itens -->
+            <div class="items-counter" id="contadorItens">
+                Carregando itens...
+            </div>
+            
+            <!-- Lista de Itens -->
+            <div id="listaItens" class="items-grid">
+                <!-- Itens serão carregados aqui -->
+            </div>
+            
+            <!-- Formulário de Cadastro -->
+            <section class="section-card" id="formSection">
+                <div class="section-header">
+                    <div class="section-icon">➕</div>
+                    <h2 class="section-title">Cadastrar Novo Item</h2>
+                </div>
+                
+                <form id="itemForm" class="form-grid">
+                    <!-- Código -->
+                    <div class="form-group">
+                        <label for="codigo" class="form-label required">
+                            Código do Item
+                        </label>
+                        <input type="text" 
+                               id="codigo" 
+                               class="form-input" 
+                               placeholder="TOOL-001"
+                               required
+                               maxlength="20">
+                        <div class="file-hint">Identificador único do item</div>
+                    </div>
+                    
+                    <!-- Nome -->
+                    <div class="form-group">
+                        <label for="nome" class="form-label required">
+                            Nome do Item
+                        </label>
+                        <input type="text" 
+                               id="nome" 
+                               class="form-input" 
+                               placeholder="Martelo de Borracha"
+                               required>
+                    </div>
+                    
+                    <!-- Sessão -->
+                    <div class="form-group">
+                        <label for="sessao" class="form-label">
+                            Sessão/Local
+                        </label>
+                        <input type="text" 
+                               id="sessao" 
+                               class="form-input" 
+                               placeholder="Ferramentas">
+                    </div>
+                    
+                    <!-- Prateleira -->
+                    <div class="form-group">
+                        <label for="prateleira" class="form-label">
+                            Prateleira/Gaveta
+                        </label>
+                        <input type="text" 
+                               id="prateleira" 
+                               class="form-input" 
+                               placeholder="A3">
+                    </div>
+                    
+                    <!-- Foto -->
+                    <div class="form-group">
+                        <label class="form-label">
+                            Foto do Item (Opcional)
+                        </label>
+                        <div class="file-upload-area" id="fileUploadArea">
+                            <input type="file" 
+                                   id="foto" 
+                                   class="file-input" 
+                                   accept="image/*" 
+                                   capture="environment">
+                            <div class="file-label">
+                                <div class="file-icon">📷</div>
+                                <div>Toque para adicionar foto</div>
+                                <div class="file-hint">Tire uma foto ou selecione da galeria</div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Botão de Salvar -->
+                    <button type="submit" class="btn-primary" id="btnSalvar">
+                        <span class="btn-icon">💾</span>
+                        Salvar Item no Almoxarifado
+                    </button>
+                </form>
+            </section>
+        </main>
+        
+        <!-- Botão Flutuante -->
+        <button class="floating-action-btn" onclick="scrollToForm()">
+            ➕
+        </button>
+        
+        <!-- Rodapé -->
+        <footer class="app-footer">
+            <div class="footer-content">
+                <p>📱 <strong>Aplicativo Offline</strong></p>
+                <p>Seus dados ficam armazenados apenas no seu dispositivo</p>
+                
+                <button id="btnInstalar" class="install-btn hidden">
+                    <span>⬇️</span> Instalar App
+                </button>
+                
+                <p class="footer-note">
+                    Use "Adicionar à tela inicial" para ter acesso rápido
+                </p>
+            </div>
+        </footer>
+    </div>
+    
+    <!-- Scripts -->
+    <script src="https://unpkg.com/idb@7/build/umd.js"></script>
+    <script src="app.js"></script>
+    <script src="export.js"></script>
+    
+    <!-- Script de Instalação PWA -->
+    <script>
+        // Registrar Service Worker
+        if ('serviceWorker' in navigator) {
+            window.addEventListener('load', () => {
+                navigator.serviceWorker.register('service-worker.js')
+                    .then(reg => console.log('✅ PWA registrado:', reg.scope))
+                    .catch(err => console.log('❌ Erro PWA:', err));
+            });
+        }
+        
+        // Botão de instalação
+        let deferredPrompt;
+        const installBtn = document.getElementById('btnInstalar');
+        
+        window.addEventListener('beforeinstallprompt', (e) => {
+            e.preventDefault();
+            deferredPrompt = e;
+            installBtn.classList.remove('hidden');
+            
+            installBtn.addEventListener('click', async () => {
+                if (!deferredPrompt) return;
+                
+                installBtn.innerHTML = '<span>⏳</span> Instalando...';
+                deferredPrompt.prompt();
+                
+                const { outcome } = await deferredPrompt.userChoice;
+                if (outcome === 'accepted') {
+                    installBtn.classList.add('hidden');
+                } else {
+                    installBtn.innerHTML = '<span>⬇️</span> Instalar App';
+                }
+                
+                deferredPrompt = null;
+            });
+        });
+        
+        // Esconder botão se já instalado
+        if (window.matchMedia('(display-mode: standalone)').matches) {
+            installBtn.classList.add('hidden');
+        }
+        
+        // Rolar para o formulário
+        function scrollToForm() {
+            const form = document.getElementById('formSection');
+            form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+            document.getElementById('codigo').focus();
+        }
+        
+        // Toggle do menu
+        function toggleMenu() {
+            const menu = document.getElementById('dropdownMenu');
+            menu.classList.toggle('hidden');
+            
+            if (!menu.classList.contains('hidden')) {
+                const closeMenu = (e) => {
+                    if (!menu.contains(e.target) && !e.target.closest('.menu-btn')) {
+                        menu.classList.add('hidden');
+                        document.removeEventListener('click', closeMenu);
+                    }
+                };
+                setTimeout(() => document.addEventListener('click', closeMenu), 10);
+            }
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+{
+  "name": "Meu Almoxarifado",
+  "short_name": "Almox",
+  "description": "Sistema de controle de estoque pessoal offline",
+  "start_url": "/meu-almoxarifado/",
+  "display": "standalone",
+  "theme_color": "#1e3a8a",
+  "background_color": "#ffffff",
+  "orientation": "portrait",
+  "scope": "/meu-almoxarifado/",
+  "icons": [
+    {
+      "src": "icon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "icon.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ],
+  "categories": ["productivity", "utilities"],
+  "shortcuts": [
+    {
+      "name": "Adicionar Item",
+      "short_name": "Novo",
+      "description": "Adicionar novo item ao almoxarifado",
+      "url": "/meu-almoxarifado/#formSection"
+    },
+    {
+      "name": "Buscar Itens",
+      "short_name": "Buscar",
+      "description": "Buscar itens no almoxarifado",
+      "url": "/meu-almoxarifado/#barraPesquisa"
+    }
+  ]
+}
